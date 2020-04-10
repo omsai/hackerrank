@@ -19,20 +19,24 @@ using Cbc
 
 model = Model(Cbc.Optimizer)
 
-# 9 variables.
-@variable(model,     x[1:3, 1:3], lower_bound=-8, upper_bound=8, integer=true)
-@variable(model,     y[1:3, 1:3], lower_bound=+1, upper_bound=9)
-@variable(model, x_abs[1:3, 1:3], lower_bound=+0, upper_bound=8)
-@constraint(model, summed, y .== s + x)
-@constraint(model,  row[i = 1:2], sum(y[i, :]) == sum(y[i+1, :]))
-@constraint(model,  col[j = 1:2], sum(y[:, j]) == sum(y[:, j+1]))
+n = 3
+@variable(model, x[1:n, 1:n], lower_bound=-n^2+1, upper_bound=n^2-1, integer=true)
+@variable(model, y[1:n, 1:n], lower_bound=1,      upper_bound=n^2)
+
+@constraint(model, summed,                  y .== s + x)
+@constraint(model,  row[i = 1:n-1], sum(y[i, :]) == sum(y[i+1, :]))
+@constraint(model,  col[j = 1:n-1], sum(y[:, j]) == sum(y[:, j+1]))
 @constraint(model, diag,                 tr(y) == tr(rotr90(y)))
-@constraint(model,   rc[k = 1:2], sum(y[k, :]) == sum(y[:, k]))
-@constraint(model,   rd[k = 1:2], sum(y[k, :]) == sum(tr(y)))
-@constraint(model, x_min, x_abs .>= x)
+
+@constraint(model,   rc[k = 1:n-1], sum(y[k, :]) == sum(y[:, k]))
+@constraint(model,   rd[k = 1:n-1], sum(y[k, :]) == sum(tr(y)))
+
+@variable(model, x_abs[1:n, 1:n], lower_bound=0, upper_bound=n^2-1)
+@constraint(model, x_min, x_abs .>=  x)
 @constraint(model, x_max, x_abs .>= -x)
 @objective(model, Min, sum(x_abs))
-set_silent(model)
+
+# set_silent(model)
 optimize!(model)
 # value.(x)
 # value.(y)
