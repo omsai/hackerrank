@@ -2,7 +2,7 @@ from typing import (
     Any, Iterable, Optional, Set, Callable, Generator, Dict, List, Tuple)
 from abc import abstractmethod, ABC
 from pprint import pprint, pformat
-import inspect
+import inspect                  # function names
 
 __author__ = "Eugene Kovalev"
 
