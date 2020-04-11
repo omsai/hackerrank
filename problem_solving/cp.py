@@ -1,14 +1,13 @@
 from typing import (
-    Iterable, Optional, TypeVar, Set, Callable, Generator, Dict, List, Tuple)
+    Any, Iterable, Optional, Set, Callable, Generator, Dict, List, Tuple)
 from abc import abstractmethod, ABC
 from pprint import pprint, pformat
 import inspect
 
 __author__ = "Eugene Kovalev"
-AnyType = TypeVar('AnyType')
 
 
-def first(collection: Iterable[AnyType]) -> Optional[AnyType]:
+def first(collection: Iterable[Any]) -> Optional[Any]:
     for i in collection:
         return i
     return None
