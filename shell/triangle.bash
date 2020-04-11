@@ -1,3 +1,4 @@
+# https://www.hackerrank.com/challenges/bash-tutorials---more-on-conditionals/problem
 readarray -t sides < /dev/stdin
 i=1
 nequal=0

@@ -1,3 +1,4 @@
+# https://www.hackerrank.com/challenges/bash-tutorials---compute-the-average/problem
 readarray -t nums <&0
 n=${nums[0]}
 unset nums[0]

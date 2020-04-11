@@ -1,3 +1,5 @@
+# https://www.hackerrank.com/challenges/magic-square-forming/problem
+
 # import Pkg
 # Pkg.add("JuMP")
 # Pkg.add("Cbc")
