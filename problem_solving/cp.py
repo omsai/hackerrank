@@ -39,8 +39,8 @@ class IntVar():
         return IntVar.of_ints(identifier, range(start, end))
 
     def __init__(self, identifier, domain):
-        self.domain = domain
         self.identifier = identifier
+        self.domain = domain
 
     def fixed_at(self, value: int) -> 'IntVar':
         if value in self.domain:
