@@ -61,7 +61,7 @@ class IntVar():
     def value(self) -> int:
         if self.is_fixed():
             return next(i for i in self.domain)
-        raise ValueError("Attempted to extract value from an un-fixed "
+        raise ValueError("Attempted to extract value from an unfixed "
                          "variable")
 
     def __repr__(self) -> str:
@@ -125,7 +125,7 @@ class AllDiff(Constraint):
     those variables and produce a cloned state where any values that have been
     assigned to a variable have been removed from the domains of all the other
     variables.  We're not going to call this implementation efficient, but it
-    should get the point accross.
+    should get the point across.
 
     A thought occurs, one could consider "heuristics" as merely functions that
     define the order in which variables and constraints are evaluated during
