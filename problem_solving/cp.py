@@ -249,7 +249,9 @@ def dfs_solve(model: Model) -> Generator[State, None, None]:
                 else:
                     # if its not yet a solution, append the state to the stack
                     stack.append(child_state)
-        if not stack:
+        if stack:
+            current_state = stack.pop()
+        else:
             break
 
 
